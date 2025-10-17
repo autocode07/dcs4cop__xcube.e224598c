@@ -1,0 +1,17 @@
+Dockerfile
+
+.git/
+
+build
+dist
+*.egg-info
+*.egg/
+*.swp
+
+.tox
+.coverage
+html/*
+__pycache__
+
+# Compiled Documentation
+docs/_build
