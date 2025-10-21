@@ -260,8 +260,9 @@ class ServiceRequestHandler(RequestHandler):
         return self.request.protocol + '://' + self.request.host
 
     @property
-    def params(self) -> 'ServiceRequestParams':
-        return self._params
+    def params(self) ->'ServiceRequestParams':
+        """TODO: Implement this function"""
+        pass
 
     def set_default_headers(self):
         self.set_header('Server', f'xcube-server/{version}')

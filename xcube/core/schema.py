@@ -169,9 +169,10 @@ class CubeSchema:
         return self._shape
 
     @property
-    def chunks(self) -> Optional[Tuple[int]]:
+    def chunks(self) ->Optional[Tuple[int]]:
         """Tuple of dimension chunk sizes."""
-        return self._chunks
+        """TODO: Implement this function"""
+        pass
 
     @property
     def coords(self) -> Dict[str, xr.DataArray]:

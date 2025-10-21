@@ -300,16 +300,8 @@ class MemDatasetIO(DatasetIO):
         self._datasets[path] = dataset
 
     def append(self, dataset: xr.Dataset, path: str, **kwargs):
-        if path in self._datasets:
-            old_ds = self._datasets[path]
-            # noinspection PyTypeChecker
-            self._datasets[path] = xr.concat([old_ds, dataset],
-                                             dim='time',
-                                             data_vars='minimal',
-                                             coords='minimal',
-                                             compat='equals')
-        else:
-            self._datasets[path] = dataset.copy()
+        """TODO: Implement this function"""
+        pass
 
     def update(self, output_path: str, global_attrs: Dict[str, Any] = None, **kwargs):
         if global_attrs:

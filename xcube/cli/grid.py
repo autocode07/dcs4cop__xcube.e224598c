@@ -280,7 +280,8 @@ def list_levels(res: str, height: int, coverage: str, level_min: Optional[int], 
 @click.option('--tile_factor', metavar="TILE_FACTOR", type=int,
               help='A tile factor to compute tile sizes from height at level zero: TILE = TILE_FACTOR * HEIGHT_0.'
                    'Usually TILE_FACTOR = 2^N. If not given, TILE = 1.')
-def adjust_box(geom: str, res: Optional[str], height: Optional[int], coverage: str, tile_factor: Optional[int]):
+def adjust_box(geom: str, res: Optional[str], height: Optional[int],
+    coverage: str, tile_factor: Optional[int]):
     """
     Adjust a bounding box to a fixed Earth grid.
 
@@ -290,55 +291,8 @@ def adjust_box(geom: str, res: Optional[str], height: Optional[int], coverage: s
     GEOM is a bounding box given as x1,y1,x2,y2 in decimal degrees.
     (Geometry WKT and GeoJSON support may be added later.)
     """
-    try:
-        x1, y1, x2, y2 = [float(c) for c in geom.split(",")]
-    except (ValueError, TypeError) as e:
-        raise click.ClickException(f"Invalid GEOM: {geom}") from e
-
-    height, coverage = _fetch_height_and_coverage_from_options(res, height, coverage)
-
-    height_0, level = factor_out_two(height)
-
-    res = coverage / fractions.Fraction(height, 1)
-    res_0 = res * 2 ** level
-
-    if tile_factor is not None:
-        tile_size = tile_factor * height_0
-    else:
-        tile_size = 1
-    graticule_dist = res_0 * tile_size
-
-    # Adjust along tile boundaries
-    adj_x1, adj_y1, adj_x2, adj_y2 = get_adjusted_box(x1, y1, x2, y2, float(graticule_dist))
-
-    reg_width = round((adj_x2 - adj_x1) / float(res))
-    reg_height = round((adj_y2 - adj_y1) / float(res))
-
-    orig_coords = (f'(({x1} {y1},'
-                   f' {x2} {y1},'
-                   f' {x2} {y2},'
-                   f' {x1} {y2},'
-                   f' {x1} {y1}))')
-    adj_coords = (f'(({adj_x1} {adj_y1},'
-                  f' {adj_x2} {adj_y1},'
-                  f' {adj_x2} {adj_y2},'
-                  f' {adj_x1} {adj_y2},'
-                  f' {adj_x1} {adj_y1}))')
-
-    click.echo()
-    click.echo(f'Orig. box coord. = {x1},{y1},{x2},{y2}')
-    click.echo(f'Adj. box coord.  = {adj_x1},{adj_y1},{adj_x2},{adj_y2}')
-    click.echo(f'Orig. box WKT    = POLYGON {orig_coords}')
-    click.echo(f'Adj. box WKT     = POLYGON {adj_coords}')
-    click.echo(f'Combined WKT     = MULTIPOLYGON ({orig_coords}, {adj_coords})')
-    click.echo(f'Box grid size    = {reg_width} x {reg_height} cells')
-    click.echo(f'Graticule dist.  = {graticule_dist} degrees')
-    click.echo(f'Tile size        = {tile_size} cells')
-    click.echo(f'Granularity      = {height_0} cells')
-    click.echo(f'Level            = {level}')
-    click.echo(f'Res. at level 0  = {res_0} degrees')
-    click.echo(f'Resolution       = {res} degrees')
-    click.echo(f'                 = {_round(degrees_to_meters(res), 100)} meters')
+    """TODO: Implement this function"""
+    pass
 
 
 def _fetch_height_and_coverage_from_options(res_str: Optional[str],

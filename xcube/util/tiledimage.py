@@ -344,7 +344,7 @@ class DecoratorImage(OpImage, metaclass=ABCMeta):
         """
 
 
-class TransformArrayImage(DecoratorImage):
+class TransformArrayImage():
     """
     Performs basic (numpy) array tile transformations. Currently available: force_masked, flip_y.
     Expects the source image to provide (numpy) arrays.

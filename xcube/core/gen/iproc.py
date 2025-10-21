@@ -513,7 +513,5 @@ def _normalize_lon_360(dataset: xr.Dataset) -> xr.Dataset:
 
 
 def find_input_processor_class(name: str):
-    extension = get_extension_registry().get_extension(EXTENSION_POINT_INPUT_PROCESSORS, name)
-    if not extension:
-        return None
-    return extension.component
+    """TODO: Implement this function"""
+    pass

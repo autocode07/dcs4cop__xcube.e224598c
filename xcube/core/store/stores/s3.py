@@ -282,8 +282,8 @@ class S3DataStore(DefaultSearchMixin, MutableDataStore):
         return data_id or str(uuid.uuid4()) + cls._get_filename_ext(data)
 
     def _assert_not_closed(self):
-        if self._s3 is None:
-            raise DataStoreError(f'Data store already closed.')
+        """TODO: Implement this function"""
+        pass
 
     def _assert_valid_data_id(self, data_id):
         if not self.has_data(data_id):

@@ -352,8 +352,9 @@ class ObjectStorageMultiLevelDataset(LazyMultiLevelDataset):
                                             for weight in weights]
 
     @property
-    def num_levels(self) -> int:
-        return self._num_levels
+    def num_levels(self) ->int:
+        """TODO: Implement this function"""
+        pass
 
     def get_chunk_cache_capacity(self, index: int) -> Optional[int]:
         """

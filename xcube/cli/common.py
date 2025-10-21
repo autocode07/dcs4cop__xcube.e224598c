@@ -166,8 +166,8 @@ def assert_positive_int_item(item: int):
     A validator for positive integer number sequences.
     Frequently used to validate counts or image and tile sizes passes as args to the CLI.
     """
-    if item <= 0:
-        raise ValueError('all items must be positive integer numbers')
+    """TODO: Implement this function"""
+    pass
 
 
 
