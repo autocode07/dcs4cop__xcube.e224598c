@@ -143,47 +143,40 @@ def _normalize_lon_360(ds: xr.Dataset) -> xr.Dataset:
     :param ds: The dataset whose longitudes may be given in the range 0 to 360.
     :return: The fixed dataset or the original dataset.
     """
-
+    # Check if longitude coordinate exists
     if 'lon' not in ds.coords:
         return ds
-
+    
     lon_var = ds.coords['lon']
-
-    if len(lon_var.shape) != 1:
-        return ds
-
-    lon_size = lon_var.shape[0]
-    if lon_size < 2:
-        return ds
-
-    lon_size_05 = lon_size // 2
     lon_values = lon_var.values
-    if not np.any(lon_values[lon_size_05:] > 180.):
+    
+    # Check if any longitude values are > 180 (indicating 0-360 range)
+    if not np.any(lon_values > 180):
         return ds
-
-    delta_lon = lon_values[1] - lon_values[0]
-
-    var_names = [var_name for var_name in ds.data_vars]
-
-    ds = ds.assign_coords(lon=xr.DataArray(np.linspace(-180. + 0.5 * delta_lon,
-                                                       +180. - 0.5 * delta_lon,
-                                                       lon_size),
-                                           dims=ds['lon'].dims,
-                                           attrs=dict(long_name='longitude',
-                                                      standard_name='longitude',
-                                                      units='degrees east')))
-
-    ds = adjust_spatial_attrs(ds, True)
-
-    new_vars = dict()
-    for var_name in var_names:
-        var = ds[var_name]
-        if 'lon' in var.dims:
-            new_var = var.roll(lon=lon_size_05, roll_coords=False)
-            new_var.encoding.update(var.encoding)
-            new_vars[var_name] = new_var
-
-    return ds.assign(**new_vars)
+    
+    # Create a copy of the dataset to modify
+    ds = ds.copy()
+    
+    # Convert longitude values from 0-360 to -180-180
+    new_lon_values = np.where(lon_values > 180, lon_values - 360, lon_values)
+    
+    # Update the longitude coordinate
+    ds = ds.assign_coords(lon=new_lon_values)
+    
+    # Also handle longitude bounds if they exist
+    lon_bnds_name = None
+    if 'bounds' in lon_var.attrs:
+        lon_bnds_name = lon_var.attrs['bounds']
+    elif 'lon_bnds' in ds:
+        lon_bnds_name = 'lon_bnds'
+    
+    if lon_bnds_name and lon_bnds_name in ds:
+        lon_bnds_var = ds[lon_bnds_name]
+        lon_bnds_values = lon_bnds_var.values
+        new_lon_bnds_values = np.where(lon_bnds_values > 180, lon_bnds_values - 360, lon_bnds_values)
+        ds[lon_bnds_name] = (lon_bnds_var.dims, new_lon_bnds_values, lon_bnds_var.attrs)
+    
+    return ds
 
 
 def _normalize_jd2datetime(ds: xr.Dataset) -> xr.Dataset:
